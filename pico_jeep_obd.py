@@ -493,9 +493,11 @@ def run_jeep_diagnostic(debug=False, num_samples=10):
 
     print("Reading Stored Trouble Codes (Mode 03)...")
     stored_dtcs = decode_dtcs(kline.request([0x03]), 0x43)
+    print("  Stored DTCs:", ", ".join(stored_dtcs) if stored_dtcs else "None")
 
     print("Reading Pending Trouble Codes (Mode 07)...")
     pending_dtcs = decode_dtcs(kline.request([0x07]), 0x47)
+    print("  Pending DTCs:", ", ".join(pending_dtcs) if pending_dtcs else "None")
 
     print("Discovering supported live sensors...")
     supported = discover_supported_pids(kline)

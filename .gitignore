@@ -3,4 +3,5 @@ __pycache__/
 jeep_session_log.txt
 jeep_report.txt
 jeep_live_log.csv
+jeep_live_*.csv
 .DS_Store
