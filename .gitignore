@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+jeep_session_log.txt
+jeep_report.txt
+jeep_live_log.csv
+.DS_Store
