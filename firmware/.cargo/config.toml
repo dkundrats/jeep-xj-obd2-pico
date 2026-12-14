@@ -1,0 +1,8 @@
+[build]
+target = "thumbv6m-none-eabi"
+
+[target."thumbv6m-none-eabi"]
+# Convert the built ELF to UF2 for Raspberry Pi Pico (RP2040):
+#   picotool uf2 convert -t elf target/thumbv6m-none-eabi/release/jeep-pico-firmware jeep-pico-firmware.uf2 --family rp2040
+# Or flash directly if picotool sees the Pico in BOOTSEL mode:
+#   runner = "picotool load -u -v -x -t elf"

@@ -5,3 +5,9 @@ jeep_report.txt
 jeep_live_log.csv
 jeep_live_*.csv
 .DS_Store
+
+
+# Added by cargo
+
+/target
+/firmware/target
