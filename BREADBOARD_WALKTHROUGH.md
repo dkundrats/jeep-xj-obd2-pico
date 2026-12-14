@@ -1,4 +1,4 @@
-# Step-by-Step Breadboard Walkthrough — Raspberry Pi Pico / Pico 2
+# Step-by-Step Breadboard Walkthrough — Raspberry Pi Pico (RP2040)
 
 Because you have a **Raspberry Pi Pico** (20 pins along each edge), it plugs **straight into the breadboard** across the middle groove! You only need **Male-to-Male** jumper wires—no Female-to-Male wires, no ELM327, and no extra adapter chips.
 
@@ -16,7 +16,7 @@ Fits on **both** standard breadboard sizes (400-point 30-row and 830-point 63-ro
 
 ## Step 0: Gather These Exact Parts From Your Elegoo Kit
 
-1. **Raspberry Pi Pico / Pico 2** + USB cable to your computer
+1. **Raspberry Pi Pico (RP2040)** + USB cable to your computer
 2. **1 × Breadboard**
 3. **2 × `PN2222` transistors** *(tiny black D-shaped head with 3 legs and `PN2222` on the flat side)*
 4. **6 × Resistors** *(check the label on the paper strip; resistors have no direction)*:
@@ -110,15 +110,16 @@ With the Pico seated in Rows 1–20, the 4 Pico pins we use are right here:
 
 ---
 
-## Step 5: Load MicroPython & `pico_jeep_obd.py` Onto the Pico
+## Step 5: Flash the Rust Firmware Onto the Pico
 
-1. Install **Thonny** (free beginner-friendly Python editor for Raspberry Pi Pico) on your computer:
-   - Linux: `sudo apt install thonny` (or `pip install thonny`)
-   - Windows/Mac: download from `thonny.org`
-2. If your Pico doesn't have MicroPython installed yet:
-   - Hold down the white **BOOTSEL** button on the Pico while plugging the USB cable into your computer, then release BOOTSEL.
-   - In Thonny, click the bottom-right interpreter menu → **Configure interpreter → MicroPython (Raspberry Pi Pico)** → click **Install or update MicroPython**, select your exact model (**Raspberry Pi Pico** or **Raspberry Pi Pico 2**), and click **Install**.
-3. Open `pico_jeep_obd.py` in Thonny and click the green **Run** button (or save it to the Pico as `main.py`).
+1. Hold down the white **BOOTSEL** button on the Pico while plugging the USB cable into your computer, then release **BOOTSEL**. A `RPI-RP2` USB drive will appear.
+2. Copy `firmware/jeep-pico-firmware.uf2` onto the `RPI-RP2` drive (or build it from source—see [README.md](README.md)).
+3. The drive will eject automatically and the Pico will reconnect as a USB serial port (`Pico ISO 9141-2 Reader`).
+4. Open the interactive console from the repository root:
+   ```bash
+   cargo run
+   ```
+   *(Press `Ctrl-]` anytime to exit the console; all output is saved to `jeep_session_log.txt`.)*
 
 ---
 
@@ -128,7 +129,7 @@ With **NO Jeep wires connected**:
 
 1. Temporarily pull the **`2K`** resistor (`30b` → Left Blue `-`) **out** of the breadboard and set it next to you.
 2. Add **1 temporary jumper wire** from the **Left Red `+` rail (3.3V)** to **`24j`**.
-3. Run `pico_jeep_obd.py` in Thonny and choose **`1` (Desk Self-Test)**.
+3. In the serial console (`cargo run`), choose **`1` (Desk Self-Test)**.
 4. If it prints **`[PASS]`**, your breadboard circuit and Pico are 100% wired right!
 5. **CRITICAL — Undo the 2 temporary changes BEFORE going to the Jeep:**
    - [ ] **REMOVE** the temporary wire from `Left Red +` to `24j`!
@@ -153,4 +154,4 @@ With the Jeep **key OFF** (wrap a little electrical tape around the wire tips so
 2. **Jeep Pin 7 — K-Line** → **`28j`**
 3. **Jeep Pin 16 — +12V** → **`24j`**
 
-Turn the Jeep key **ON** (or start the engine for live running data), plug the Pico's USB cable into your laptop, run `pico_jeep_obd.py`, choose **`2` (Jeep Diagnostic Snapshot)**, and copy-paste the printed report right back into our chat!
+Turn the Jeep key **ON** (or start the engine for live running data), connect the Pico to your laptop via USB, run `cargo run`, and choose **`2`** (10-sample diagnostic snapshot + report), **`3`** (raw hex debug), or **`4`** (continuous live stream—press `Ctrl-C` anytime to print the summary report).
