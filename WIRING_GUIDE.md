@@ -4,8 +4,6 @@ A **1998 Jeep Cherokee (XJ)** communicates engine and transmission OBD-II diagno
 
 Because it is plain slow serial (not CAN bus), you **do not** need an ELM327, MCP2515, or L9637D transceiver chip. You can build a safe **3.3V ↔ 12V non-inverting interface** right on a breadboard using **2 common NPN transistors and 6 resistors**.
 
-For hole-by-hole breadboard placement on a Raspberry Pi Pico, see [BREADBOARD_WALKTHROUGH.md](BREADBOARD_WALKTHROUGH.md).
-
 ---
 
 ## ⚠️ CRITICAL SAFETY RULES (READ FIRST)

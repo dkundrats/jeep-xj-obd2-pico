@@ -15,13 +15,12 @@ Communicates over **ISO 9141-2** (5-baud `0x33` slow init, 10,400 baud half-dupl
 - **`src/`** — Rust host CLI serial terminal and session logger:
   - [src/run_interface.rs](src/run_interface.rs) — Auto-detects the Pico serial port (`/dev/ttyACM*`, `/dev/ttyUSB*`, `/dev/cu.usbmodem*`), asserts DTR, opens a raw-mode interactive console (`Ctrl-]` to exit), and logs every session to `jeep_session_log.txt`.
 - **Hardware Documentation:**
-  - [BREADBOARD_WALKTHROUGH.md](BREADBOARD_WALKTHROUGH.md) — Hole-by-hole breadboard guide for the Raspberry Pi Pico using standard Elegoo starter-kit parts (`2 × PN2222`, `3 × 1kΩ`, `1 × 5.1kΩ`, `1 × 10kΩ`, `1 × 2kΩ`), including the safe 3.3V desk self-test.
   - [WIRING_GUIDE.md](WIRING_GUIDE.md) — 3.3V ↔ 12V non-inverting circuit schematic, resistor math, Jeep OBD-II connector pinout, and safety rules.
 
 ## Quick Start
 
 ### 1. Wire the Breadboard
-Follow [BREADBOARD_WALKTHROUGH.md](BREADBOARD_WALKTHROUGH.md) to wire the 2-transistor K-Line level shifter on your breadboard.
+Follow [WIRING_GUIDE.md](WIRING_GUIDE.md) to wire the 2-transistor K-Line level shifter on your breadboard.
 
 ### 2. Flash the Pico Firmware
 Either use the pre-built UF2 or build from source:
@@ -59,7 +58,7 @@ Press **`Ctrl-]`** anytime to exit the serial console. Output is automatically a
 > ```
 
 ### 4. Desk Self-Test & Jeep Connection
-1. **Run the Safe 3.3V Desk Self-Test first** (Menu Option **`1`**) per [BREADBOARD_WALKTHROUGH.md](BREADBOARD_WALKTHROUGH.md) to verify `GP0` → `Q1` → `Q2` → `GP1` loopback before connecting to the Jeep.
-2. **Before connecting to the Jeep:** remove the temporary desk-test jumper (`Left Red + → 24j`) and re-insert the **`2kΩ`** voltage-divider resistor (`30b → Ground`).
-3. With the ignition **OFF**, connect Jeep OBD-II **Pin 5 (`GND`)**, **Pin 7 (`K-Line` → `28j`)**, and **Pin 16 (`+12V` → `24j`)**.
+1. **Run the Safe 3.3V Desk Self-Test first** (Menu Option **`1`**) with no Jeep wires connected, `R4` (`2kΩ`) pulled out, and a temporary jumper from the 3.3V rail to the +12V end of `R_K`. This verifies `GP0` → `Q1` → `Q2` → `GP1` loopback before connecting to the Jeep.
+2. **Before connecting to the Jeep:** remove the temporary desk-test jumper (3.3V rail → +12V end of `R_K`) and re-insert the **`2kΩ`** voltage-divider resistor (`R4`, RX node → ground).
+3. With the ignition **OFF**, connect Jeep OBD-II **Pin 5 (`GND`)**, **Pin 7 (`K-Line` → K-Line node)**, and **Pin 16 (`+12V` → +12V end of `R_K`)**.
 4. Turn the ignition key **ON** (or start the engine) and choose Option **`2`** (10-sample snapshot + report), **`3`** (raw hex debug), or **`4`** (continuous live stream; press **`Ctrl-C`** to stop and print the summary report).
